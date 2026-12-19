@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0B0C0F" id="meta-theme-color">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="МДК 01.02">
+  <meta name="apple-mobile-web-app-title" content="Экзамены">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="format-detection" content="telephone=no">
-  <meta name="description" content="Тренажёр самоподготовки к экзамену по МДК 01.02: бесконечные билеты и марафон по ПТЭ № 250, ИСИ, ИДП и Правилам по тормозам № 151.">
-  <title>МДК 01.02 — Самоподготовка</title>
+  <meta name="description" content="Тренажёр самоподготовки к экзаменам МДК 01.02 и ОП.08: бесконечные билеты и марафон с повтором открытых ответов.">
+  <title>Самоподготовка — МДК 01.02 · ОП.08</title>
 
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
@@ -20,16 +20,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2">
 </head>
 <body>
   <div class="app-shell">
     <!-- Верхняя шапка -->
     <header class="topbar" role="banner">
       <div class="topbar-inner">
-        <div class="brand" aria-label="МДК 01.02">
-          <span class="signal-dot" aria-hidden="true"></span>
-          <span class="brand-title">МДК 01.02</span>
+        <div class="subject-switch" role="tablist" aria-label="Выбор дисциплины">
+          <button type="button" class="subject-btn is-active" role="tab" aria-selected="true" data-action="set-subject" data-subject="mdk0102" id="subj-mdk0102">
+            <span class="subj-dot" aria-hidden="true"></span>
+            <span>МДК 01.02</span>
+          </button>
+          <button type="button" class="subject-btn" role="tab" aria-selected="false" data-action="set-subject" data-subject="op08" id="subj-op08">
+            <span class="subj-dot" aria-hidden="true"></span>
+            <span>ОП.08</span>
+          </button>
         </div>
 
         <nav class="mode-switch" role="tablist" aria-label="Режим подготовки">
@@ -100,7 +106,8 @@
   <!-- Короткие уведомления -->
   <div class="toast-host" id="toast-host" aria-live="polite"></div>
 
-  <script src="./questions.js"></script>
-  <script src="./app.js"></script>
+  <script src="./questions.js?v=2"></script>
+  <script src="./questions-op08.js?v=2"></script>
+  <script src="./app.js?v=2"></script>
 </body>
 </html>

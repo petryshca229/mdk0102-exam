@@ -1,10 +1,11 @@
-const CACHE_NAME = 'mdk0102-exam-v1';
+const CACHE_NAME = 'mdk0102-exam-v2';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './questions.js',
-  './app.js',
+  './styles.css?v=2',
+  './questions.js?v=2',
+  './questions-op08.js?v=2',
+  './app.js?v=2',
   './manifest.webmanifest',
   './icon.svg',
   './icon-192.png',
@@ -26,23 +27,22 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Network-First с мгновенным откатом на кэш в офлайне:
+// при наличии сети всегда приходят свежие вопросы, без сети — работает офлайн!
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const fetchPromise = fetch(event.request)
-        .then((resp) => {
-          if (resp && resp.status === 200) {
-            const copy = resp.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return resp;
-        })
-        .catch(() => cached);
-      return cached || fetchPromise;
-    })
+    fetch(event.request)
+      .then((resp) => {
+        if (resp && resp.status === 200) {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return resp;
+      })
+      .catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
   );
 });
